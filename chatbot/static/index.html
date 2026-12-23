@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Predicto Chat</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/chat.js" defer></script>
+</head>
+<body>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Chat history">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>Predicto<span class="accent">.</span><small>PRIVATE CHAT</small></span></div>
+    <button id="new" class="new-chat"><span aria-hidden="true">＋</span> New conversation</button>
+    <div class="sidebar-label">Conversations</div>
+    <nav id="history" aria-label="Saved conversations"></nav>
+    <div class="sidebar-footer">
+      <label class="save-label"><input type="checkbox" id="save" checked> Save history on this device</label>
+      <button id="export" class="secondary">Export conversation</button>
+      <button id="clear" class="secondary danger">Clear all conversations</button>
+      <small>Chat history stays in your browser when saved.</small>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu" class="icon-btn menu" aria-label="Toggle conversations" aria-expanded="false">☰</button>
+        <div><div id="chat-title" class="chat-title">New conversation</div><div id="model" class="model">Loading model configuration…</div></div>
+      </div>
+      <button id="theme" class="icon-btn" aria-label="Switch color theme" title="Switch color theme">☀</button>
+    </header>
+    <section id="messages" class="messages" aria-label="Conversation" aria-live="polite"></section>
+    <div class="composer-area">
+      <div id="status" class="status" role="status"></div>
+      <form id="compose" class="composer">
+        <textarea id="prompt" rows="2" maxlength="12000" aria-label="Message" placeholder="Ask anything…" required></textarea>
+        <div class="composer-controls">
+          <label class="style-control">Response <select id="style" aria-label="Response style"><option value="direct">Direct</option><option value="creative">Creative</option><option value="analytical">Analytical</option></select></label>
+          <div class="composer-actions"><button type="button" id="retry" class="secondary" hidden>Regenerate</button><button type="button" id="stop" class="secondary" hidden>Stop</button><button type="submit" id="send" class="send" aria-label="Send message">Send ↑</button></div>
+        </div>
+      </form>
+      <p class="composer-note">AI can make mistakes. Verify important information. <span id="provider-note"></span></p>
+    </div>
+  </main>
+</div>
+<template id="welcome">
+  <div class="welcome">
+    <div class="welcome-orb" aria-hidden="true">✳</div>
+    <h1>Make room for curiosity.</h1>
+    <p>Talk through ideas, explore hard questions, or create something new.</p>
+    <div class="suggestions">
+      <button type="button" data-prompt="Explain both sides of a controversial public policy debate."><strong>Explore a debate</strong><span>See both sides of an issue ↗</span></button>
+      <button type="button" data-prompt="Help me brainstorm an original science fiction story."><strong>Make something</strong><span>Start with a creative idea ↗</span></button>
+      <button type="button" data-prompt="Help me evaluate a business idea with a zero startup budget."><strong>Think it through</strong><span>Make a practical decision ↗</span></button>
+    </div>
+  </div>
+</template>
+</body>
+</html>
